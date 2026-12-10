@@ -23,10 +23,10 @@ class TeamSeason:
     def goal_differential(self):
         return self.goals_for - self.goals_against
 
-    # A winning record means more wins than losses.
-    # Overtime losses are not counted as losses.
+    # A winning record means more wins than total losses.
+    # Overtime losses are counted as losses.
     def winning_record(self):
-        return self.wins > self.losses
+        return self.wins > self.losses + self.overtime_losses
 
     # Converts the team object into a dictionary.
     # Pandas will use these dictionaries to create rows.
